@@ -171,7 +171,9 @@ instrumented version in the response.
 * `matcher` - a function of the form `fn(request)` that returns true if instrumentation
 is required and false otherwise.
 * `pathTransformer` - a function of the form `fn(request)` that inspects the request URL
-and returns the physical path to the JS file on the filesystem.
+and returns the physical path to the JS file on the filesystem, or a falsy value to skip the request.
+The default transformer resolves the URL path against `root` and skips any request that resolves outside it.
+A custom transformer must enforce the same boundary, since the handler reads and returns whatever file it names.
 
 An example of a matcher function could be:
 
